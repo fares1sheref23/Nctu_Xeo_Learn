@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Systems Lab | معمل الأنظمة العددية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+:root{--bg:#080d19;--panel:#101a2c;--panel2:#14213a;--line:#263653;--text:#edf4ff;--muted:#9aacc8;--cyan:#54e3d1;--blue:#7198ff;--purple:#b68cff;--pink:#ff83b7;--green:#72e0a5;--red:#ff7f88;--yellow:#ffd477}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3157 0,transparent 35%),radial-gradient(circle at 0% 35%,#17233f 0,transparent 28%),var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.mono{font-family:'Space Mono',monospace;direction:ltr;unicode-bidi:embed}
+.top{position:sticky;top:0;z-index:10;background:#080d19dd;backdrop-filter:blur(16px);border-bottom:1px solid #263653;padding:12px 5vw;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111e;font-weight:900}
+.actions{display:flex;gap:9px;align-items:center}.ghost,.primary,.tab{border-radius:11px;padding:9px 14px;color:var(--text);background:#17243a;border:1px solid var(--line)}.primary{background:linear-gradient(110deg,#55dfd0,#7198ff);color:#06111e;font-weight:900;border:0}.ghost:hover,.tab:hover{border-color:var(--cyan)}
+.wrap{width:min(1180px,92vw);margin:auto}.hero{padding:55px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:25px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.15;margin:12px 0}.grad{background:linear-gradient(90deg,var(--cyan),#9bafff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;line-height:1.9;max-width:680px}.hero-card{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#172743,#0d1628);box-shadow:0 20px 70px #0005}.bits{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.bit{padding:9px 13px;border-radius:10px;background:#0b1425;border:1px solid #314466;color:var(--cyan);font:700 20px 'Space Mono'}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0 20px;scrollbar-width:thin}.tab{white-space:nowrap}.tab.active{background:var(--cyan);color:#06111e;border-color:var(--cyan);font-weight:900}
+.section{display:none;padding:12px 0 55px}.section.active{display:block}.section-head{margin:12px 0 22px}.section-head h2{font-size:30px;margin:0 0 5px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#121e33,#0e1728);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.card h3{margin:0 0 10px;font-size:20px}.card p,.card li{color:#bdcbe0;line-height:1.85}.tag{font-size:12px;color:var(--cyan);font-weight:900;letter-spacing:.5px}.formula{background:#080f1d;border:1px dashed #385174;padding:13px;border-radius:12px;margin:12px 0;color:var(--yellow);font-family:'Space Mono',monospace;direction:ltr;text-align:center;overflow:auto}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{color:var(--muted);font-size:14px}.field input,.field select{width:100%;background:#091323;border:1px solid #344663;color:var(--text);border-radius:11px;padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{margin-top:13px;padding:15px;border-radius:12px;background:#0b1826;border:1px solid #2e5260;line-height:1.8;overflow-wrap:anywhere}.steps{margin:12px 0;padding:13px;background:#0a1423;border-radius:12px;border-inline-start:3px solid var(--cyan);line-height:2}.steps div{padding:3px 0;color:#c6d5eb}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.small{font-size:13px;color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.question{font-size:25px;margin:10px 0;color:var(--yellow)}.option{display:block;text-align:start;width:100%;padding:12px;margin:8px 0;background:#0b1628;border:1px solid #30425f;color:var(--text);border-radius:11px}.option.selected{border-color:var(--cyan);background:#163044}.dictionary-item{border-bottom:1px solid var(--line);padding:13px 0}.dictionary-item:last-child{border:0}.dictionary-item b{color:var(--cyan)}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#1a2b43;color:var(--muted);font-size:12px}
+footer{text-align:center;color:#7587a3;padding:28px;border-top:1px solid var(--line);font-size:13px}
+[dir=ltr] .card p,[dir=ltr] .card li{text-align:left}[dir=ltr] .steps{border-inline-start:0;border-left:3px solid var(--cyan)}[dir=ltr] .field label{text-align:left}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.grid{grid-template-columns:1fr}.top{padding:10px 4vw}.brand{font-size:15px}.row{grid-template-columns:1fr}.hero-card{padding:17px}}
+
+.guide-intro{margin-top:18px}
+.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.method-card{background:#f8fff9;color:#173d32;border:1px solid #d8eadf;border-radius:14px;padding:15px;line-height:1.75}
+.method-card h4{margin:0 0 8px;color:#145b45;font-size:16px}
+.method-card p,.method-card li{color:#34564b;font-size:13px}
+.method-card ol{padding-inline-start:20px;margin:8px 0}
+.case-list{display:grid;gap:10px;margin-top:14px}
+.case{background:#fbfff9;color:#183d32;border:1px solid #dcebe0;border-radius:13px;padding:14px}
+.case summary{cursor:pointer;font-weight:800;color:#145b45;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.case .case-meta{font-weight:500;color:#506c61;font-size:13px;margin:8px 0}
+.case .case-steps{line-height:1.9;color:#294b40;font-size:14px;margin-top:10px}
+.case .case-steps ol{padding-inline-start:22px}
+.case .mathline{font-family:'Space Mono',monospace;direction:ltr;unicode-bidi:embed;background:#eef7f0;padding:7px 9px;border-radius:8px;display:inline-block;margin:3px 0}
+.case .answer{font-weight:900;color:#08734c}
+.part-title{margin:24px 0 8px;color:var(--text)}
+.part-sub{color:var(--muted);margin:0 0 12px}
+@media(max-width:850px){.method-grid{grid-template-columns:1fr}}
+
+
+/* Keep the detailed lesson and worked examples in the original dark theme. */
+.method-card{
+ background:linear-gradient(145deg,#14243b,#101a2c);
+ color:var(--text);
+ border:1px solid #30435f;
+ border-radius:15px;
+ box-shadow:0 10px 28px #0002;
+}
+.method-card h4{color:var(--cyan)}
+.method-card p,.method-card li{color:#bdcbe0}
+.method-card .mathline{background:#081321;color:var(--yellow);border:1px solid #2b405e}
+.case{
+ background:linear-gradient(145deg,#14243b,#101a2c);
+ color:var(--text);
+ border:1px solid #30435f;
+ border-radius:14px;
+}
+.case summary{color:var(--cyan)}
+.case .case-meta{color:var(--muted)}
+.case .case-steps{color:#c5d4e9}
+.case .case-steps ol{padding-inline-start:22px}
+.case .mathline{background:#081321;color:var(--yellow);border:1px solid #2b405e}
+.case .answer{color:var(--green)}
+.part-title{color:var(--text);margin-top:28px}
+.part-sub{color:var(--muted)}
+.case summary .pill{background:#1b304a;color:var(--cyan);border:1px solid #304b6b}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">01</div><span>NUMBER SYSTEMS <span style="color:var(--cyan)">LAB</span></span></div><div class="actions"><button class="ghost" id="langBtn">English</button><button class="primary" onclick="showSection('converter')" data-ar="ابدأ التحويل" data-en="Start converting">ابدأ التحويل</button></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow" data-ar="افهم • حوّل • تدرّب" data-en="LEARN • CONVERT • PRACTICE">افهم • حوّل • تدرّب</div><h1 data-ar="الأنظمة العددية<br><span class='grad'>بطريقة أسهل.</span>" data-en="Number Systems<br><span class='grad'>Made Simple.</span>">الأنظمة العددية<br><span class="grad">بطريقة أسهل.</span></h1><p data-ar="دليلك التفاعلي لفهم Binary وDecimal وOctal وHexadecimal، مع أمثلة محلولة، محوّل خطوات، اختبارات عشوائية، وعمليات Binary." data-en="Your interactive guide to Binary, Decimal, Octal and Hexadecimal—with worked examples, a step-by-step converter, random quizzes and binary arithmetic.">دليلك التفاعلي لفهم Binary وDecimal وOctal وHexadecimal، مع أمثلة محلولة، محوّل خطوات، اختبارات عشوائية، وعمليات Binary.</p></div><div class="hero-card"><div class="tag">FOUR SYSTEMS • ONE PLACE</div><div class="bits"><span class="bit">1010</span><span class="bit">10</span><span class="bit">12</span><span class="bit">A</span></div><p data-ar="نفس القيمة، لكن بأربع طرق مختلفة لكتابتها. تعلّم إزاي تنتقل بينهم." data-en="The same value, represented in four different ways. Learn how to move between them.">نفس القيمة، لكن بأربع طرق مختلفة لكتابتها. تعلّم إزاي تنتقل بينهم.</p><span class="pill">Binary · Decimal · Octal · Hex</span></div></section>
+<nav id="nav"><button class="tab active" data-target="learn" data-ar="شرح الأنظمة الأربعة" data-en="Learn the 4 systems">شرح الأنظمة الأربعة</button><button class="tab" data-target="converter" data-ar="محوّل الأرقام" data-en="Number converter">محوّل الأرقام</button><button class="tab" data-target="quiz" data-ar="اختبر نفسك" data-en="Random quiz">اختبر نفسك</button><button class="tab" data-target="arithmetic" data-ar="عمليات Binary" data-en="Binary arithmetic">عمليات Binary</button><button class="tab" data-target="dictionary" data-ar="القاموس" data-en="Dictionary">القاموس</button></nav>
+<section id="learn" class="section active"><div class="section-head"><h2 data-ar="1. الشرح الكامل والأنظمة العددية" data-en="1. Complete lessons and number systems">1. افهم الأنظمة العددية</h2><p data-ar="ابدأ بفهم الأنظمة الأربعة، وبعدها راجع طرق التحويل والأمثلة المحلولة خطوة بخطوة في نفس الصفحة." data-en="Learn the four systems, then study every conversion method and worked example step by step on this page.">كل نظام له Base (أساس) يحدد عدد الرموز المسموح استخدامها.</p></div><div class="grid" id="systemCards"></div><div class="card" style="margin-top:16px"><h3 data-ar="مثال يربط الأنظمة ببعض" data-en="One value in all four systems">مثال يربط الأنظمة ببعض</h3><p data-ar="القيمة العشرية 25 تساوي Binary: 11001 وOctal: 31 وHexadecimal: 19." data-en="Decimal 25 equals Binary 11001, Octal 31 and Hexadecimal 19.">القيمة العشرية 25 تساوي Binary: 11001 وOctal: 31 وHexadecimal: 19.</p><div class="formula">11001₂ = 25₁₀ = 31₈ = 19₁₆</div></div><div class="guide-intro">
+<h2 class="part-title" data-ar="Part 1 — طرق التحويل: خطوات عامة ومخصصة" data-en="Part 1 — How to convert: clear general and specific steps">Part 1 — طرق التحويل: خطوات عامة ومخصصة</h2>
+<p class="part-sub" data-ar="اختار الطريقة المناسبة حسب النظام اللي بتبدأ منه والنظام اللي رايح له. اتبع الخطوات بالترتيب، واكتب كل خطوة في سطر." data-en="Choose the method based on your source and target systems. Follow the steps in order and write each step on a separate line.">اختار الطريقة المناسبة حسب النظام اللي بتبدأ منه والنظام اللي رايح له. اتبع الخطوات بالترتيب، واكتب كل خطوة في سطر.</p>
+<div class="method-grid">
+ <article class="method-card">
+  <h4>Decimal → Any Base (2 / 8 / 16)</h4>
+  <p data-ar="الطريقة: القسمة المتكررة (قسمة ثم باقي)." data-en="Method: repeated division (division and remainder).">الطريقة: القسمة المتكررة (قسمة ثم باقي).</p>
+  <ol>
+   <li data-ar="اقسم العدد العشري على الأساس المطلوب." data-en="Divide the decimal number by the target base.">اقسم العدد العشري على الأساس المطلوب.</li>
+   <li data-ar="سجّل الباقي في كل مرة (من 0 إلى الأساس ناقص 1)." data-en="Record each remainder (0 to base − 1).">سجّل الباقي في كل مرة (من 0 إلى الأساس ناقص 1).</li>
+   <li data-ar="كرر القسمة باستخدام خارج القسمة الصحيح." data-en="Repeat using the integer quotient.">كرر القسمة باستخدام خارج القسمة الصحيح.</li>
+   <li data-ar="توقف عندما يصبح خارج القسمة صفرًا." data-en="Stop when the quotient becomes zero.">توقف عندما يصبح خارج القسمة صفرًا.</li>
+   <li data-ar="اقرأ البواقي من أسفل إلى أعلى؛ هذا هو الناتج." data-en="Read remainders from bottom to top; that is the answer.">اقرأ البواقي من أسفل إلى أعلى؛ هذا هو الناتج.</li>
+  </ol>
+  <p><b data-ar="مهم:" data-en="Important:">مهم:</b> <span data-ar="في Hex، الباقي 10 إلى 15 يتحول إلى A إلى F." data-en="In Hex, remainders 10–15 become A–F.">في Hex، الباقي 10 إلى 15 يتحول إلى A إلى F.</span></p>
+ </article>
+ <article class="method-card">
+  <h4>Any Base → Decimal (positional)</h4>
+  <p data-ar="الطريقة: أوزان الخانات (ضرب ثم جمع)." data-en="Method: positional weights (multiply, then add).">الطريقة: أوزان الخانات (ضرب ثم جمع).</p>
+  <ol>
+   <li data-ar="اكتب خانات الرقم من اليسار إلى اليمين." data-en="Write the digits from left to right.">اكتب خانات الرقم من اليسار إلى اليمين.</li>
+   <li data-ar="ابدأ ترقيم القوى من اليمين: 0 ثم 1 ثم 2..." data-en="Number powers from the right: 0, 1, 2, ...">ابدأ ترقيم القوى من اليمين: 0 ثم 1 ثم 2...</li>
+   <li data-ar="اضرب كل خانة في الأساس مرفوعًا لقوة مكانها." data-en="Multiply each digit by the base raised to its position.">اضرب كل خانة في الأساس مرفوعًا لقوة مكانها.</li>
+   <li data-ar="احسب كل ناتج ضرب ثم اجمع القيم." data-en="Calculate each product, then add the values.">احسب كل ناتج ضرب ثم اجمع القيم.</li>
+  </ol>
+  <p><b data-ar="مثال:" data-en="Example:">مثال:</b> <span class="mathline">1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 11₁₀</span></p>
+ </article>
+ <article class="method-card">
+  <h4>Binary ↔ Octal / Hex (bit groups)</h4>
+  <p data-ar="أسرع طريقة: تجميع الـ bits." data-en="Fastest method: group the bits.">أسرع طريقة: تجميع الـ bits.</p>
+  <ol>
+   <li data-ar="Binary إلى Octal: اجمع من اليمين كل 3 bits. كل مجموعة تتحول إلى رقم من 0 إلى 7." data-en="Binary to Octal: group bits in 3s from the right. Convert each group to 0–7.">Binary إلى Octal: اجمع من اليمين كل 3 bits. كل مجموعة تتحول إلى رقم من 0 إلى 7.</li>
+   <li data-ar="Binary إلى Hex: اجمع من اليمين كل 4 bits. كل مجموعة تتحول إلى رمز من 0 إلى F." data-en="Binary to Hex: group bits in 4s from the right. Convert each group to 0–F.">Binary إلى Hex: اجمع من اليمين كل 4 bits. كل مجموعة تتحول إلى رمز من 0 إلى F.</li>
+   <li data-ar="Octal إلى Binary: كل رقم Octal يتحول إلى 3 bits." data-en="Octal to Binary: each Octal digit becomes exactly 3 bits.">Octal إلى Binary: كل رقم Octal يتحول إلى 3 bits.</li>
+   <li data-ar="Hex إلى Binary: كل رمز Hex يتحول إلى 4 bits." data-en="Hex to Binary: each Hex digit becomes exactly 4 bits.">Hex إلى Binary: كل رمز Hex يتحول إلى 4 bits.</li>
+  </ol>
+  <p><b data-ar="تذكّر:" data-en="Remember:">تذكّر:</b> <span data-ar="لو أول مجموعة ناقصة، زوّد أصفارًا على الشمال فقط." data-en="If the leftmost group is short, add zeros on its left only.">لو أول مجموعة ناقصة، زوّد أصفارًا على الشمال فقط.</span></p>
+ </article>
+</div>
+<div class="method-card" style="margin-top:12px">
+ <h4 data-ar="Cross conversions — التحويلات بين نظامين غير Binary وDecimal" data-en="Cross conversions — between systems that are not Binary and Decimal">Cross conversions — التحويلات بين نظامين غير Binary وDecimal</h4>
+ <ol>
+  <li><b>Octal → Hex:</b> Octal → Binary (3 bits لكل رقم) → قسّم Binary إلى مجموعات 4 bits → Hex.</li>
+  <li><b>Hex → Octal:</b> Hex → Binary (4 bits لكل رمز) → قسّم Binary إلى مجموعات 3 bits → Octal.</li>
+  <li><b>Decimal → Octal / Hex:</b> استخدم القسمة المتكررة مباشرة على 8 أو 16.</li>
+  <li><b>Octal / Hex → Decimal:</b> استخدم أوزان الخانات، ثم اضرب واجمع.</li>
+ </ol>
+</div>
+</div>
+
+<h2 class="part-title" data-ar="Part 2 — كل حالات التحويل مع أمثلة خطوة بخطوة" data-en="Part 2 — All conversion cases with step-by-step examples">Part 2 — All conversion cases with step-by-step examples</h2>
+<p class="part-sub" data-ar="هنا 12 حالة تحويل (كل زوج في الاتجاهين). افتح أي مثال لعرض الحل كاملًا، بنفس ترتيب الكتابة في الكراسة." data-en="Here are all 12 directed conversion cases. Expand any example to see the full solution in notebook order.">هنا 12 حالة تحويل (كل زوج في الاتجاهين). افتح أي مثال لعرض الحل كاملًا، بنفس ترتيب الكتابة في الكراسة.</p>
+<div class="case-list">
+ <details class="case" open>
+  <summary>Decimal → Binary <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">25₁₀</span> → Output: <span class="mathline answer">11001₂</span></div>
+  <div class="case-steps"><b>Start:</b> Divide repeatedly by 2 and record each remainder.
+   <ol><li>25 ÷ 2 = 12 remainder <b>1</b></li><li>12 ÷ 2 = 6 remainder <b>0</b></li><li>6 ÷ 2 = 3 remainder <b>0</b></li><li>3 ÷ 2 = 1 remainder <b>1</b></li><li>1 ÷ 2 = 0 remainder <b>1</b></li></ol>
+   Read remainders from last to first: <span class="mathline answer">11001₂</span>. Check: 16 + 8 + 1 = 25.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Decimal → Octal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">25₁₀</span> → Output: <span class="mathline answer">31₈</span></div>
+  <div class="case-steps">Divide by 8:
+   <ol><li>25 ÷ 8 = 3 remainder <b>1</b></li><li>3 ÷ 8 = 0 remainder <b>3</b></li></ol>
+   Read bottom to top: <span class="mathline answer">31₈</span>. Check: 3×8 + 1 = 25.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Decimal → Hexadecimal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">254₁₀</span> → Output: <span class="mathline answer">FE₁₆</span></div>
+  <div class="case-steps">Divide by 16:
+   <ol><li>254 ÷ 16 = 15 remainder <b>14 = E</b></li><li>15 ÷ 16 = 0 remainder <b>15 = F</b></li></ol>
+   Read bottom to top: <span class="mathline answer">FE₁₆</span>. Remember: A=10, B=11, C=12, D=13, E=14, F=15.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Binary → Decimal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">11001₂</span> → Output: <span class="mathline answer">25₁₀</span></div>
+  <div class="case-steps">Write each bit multiplied by its power of 2. Start powers at zero from the right:
+   <ol><li>1 × 2⁴ = 16</li><li>1 × 2³ = 8</li><li>0 × 2² = 0</li><li>0 × 2¹ = 0</li><li>1 × 2⁰ = 1</li></ol>
+   Add: 16 + 8 + 0 + 0 + 1 = <span class="mathline answer">25₁₀</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Octal → Decimal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">31₈</span> → Output: <span class="mathline answer">25₁₀</span></div>
+  <div class="case-steps">Use powers of 8, starting from the right:
+   <ol><li>3 × 8¹ = 24</li><li>1 × 8⁰ = 1</li></ol>
+   Add: 24 + 1 = <span class="mathline answer">25₁₀</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Hexadecimal → Decimal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">19₁₆</span> → Output: <span class="mathline answer">25₁₀</span></div>
+  <div class="case-steps">Use powers of 16:
+   <ol><li>1 × 16¹ = 16</li><li>9 × 16⁰ = 9</li></ol>
+   Add: 16 + 9 = <span class="mathline answer">25₁₀</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Binary → Octal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">1101011₂</span> → Output: <span class="mathline answer">153₈</span></div>
+  <div class="case-steps">Group bits in sets of 3 from RIGHT to LEFT. Add zeros on the left if needed:
+   <ol><li>Original: <span class="mathline">1101011</span></li><li>Groups: <span class="mathline">001 | 101 | 011</span></li><li>Convert each group: 001=1, 101=5, 011=3</li></ol>
+   Combine the digits: <span class="mathline answer">153₈</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Octal → Binary <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">57₈</span> → Output: <span class="mathline answer">101111₂</span></div>
+  <div class="case-steps">Convert EACH Octal digit into exactly 3 bits:
+   <ol><li>5₈ = 101₂</li><li>7₈ = 111₂</li><li>Join the groups: 101 | 111</li></ol>
+   Result: <span class="mathline answer">101111₂</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Binary → Hexadecimal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">11010110₂</span> → Output: <span class="mathline answer">D6₁₆</span></div>
+  <div class="case-steps">Group bits in sets of 4 from RIGHT to LEFT:
+   <ol><li>Groups: <span class="mathline">1101 | 0110</span></li><li>1101₂ = 13₁₀ = D₁₆</li><li>0110₂ = 6₁₀ = 6₁₆</li></ol>
+   Combine: <span class="mathline answer">D6₁₆</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Hexadecimal → Binary <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">3A₁₆</span> → Output: <span class="mathline answer">111010₂</span></div>
+  <div class="case-steps">Convert EACH Hex digit into exactly 4 bits:
+   <ol><li>3₁₆ = 0011₂</li><li>A₁₆ = 1010₂</li><li>Join: 0011 | 1010 = 00111010</li></ol>
+   Remove unnecessary leading zeros: <span class="mathline answer">111010₂</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Octal → Hexadecimal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">725₈</span> → Output: <span class="mathline answer">1D5₁₆</span></div>
+  <div class="case-steps">Use Binary as the bridge:
+   <ol><li>Convert each Octal digit to 3 bits: 7=111, 2=010, 5=101.</li><li>Join: <span class="mathline">111010101₂</span>.</li><li>Group from right into 4 bits and pad left: <span class="mathline">0001 | 1101 | 0101</span>.</li><li>Convert groups: 0001=1, 1101=D, 0101=5.</li></ol>
+   Result: <span class="mathline answer">1D5₁₆</span>.
+  </div>
+ </details>
+ <details class="case">
+  <summary>Hexadecimal → Octal <span class="pill">Example</span></summary>
+  <div class="case-meta">Input: <span class="mathline">2F₁₆</span> → Output: <span class="mathline answer">57₈</span></div>
+  <div class="case-steps">Use Binary as the bridge:
+   <ol><li>Convert each Hex digit to 4 bits: 2=0010, F=1111.</li><li>Join: <span class="mathline">00101111₂</span>.</li><li>Group from right into 3 bits and pad left: <span class="mathline">000 | 101 | 111</span>.</li><li>Convert groups: 000=0, 101=5, 111=7.</li></ol>
+   Remove the unnecessary leading zero: <span class="mathline answer">57₈</span>.
+  </div>
+ </details>
+</div>
+
+
+</section>
+<section id="converter" class="section"><div class="section-head"><h2 data-ar="2. محوّل الأرقام بالخطوات" data-en="2. Step-by-step converter">2. محوّل الأرقام بالخطوات</h2><p data-ar="اكتب الرقم، اختار نظامه الحالي والنظام المطلوب، وشوف النتيجة وطريقة الحل." data-en="Enter a number, choose its source and target bases, then see the answer and working.">اكتب الرقم، اختار نظامه الحالي والنظام المطلوب، وشوف النتيجة وطريقة الحل.</p></div><div class="card"><div class="row"><div class="field"><label data-ar="الرقم" data-en="Number">الرقم</label><input id="convertInput" class="mono" value="101101" spellcheck="false"></div><div class="field"><label data-ar="من نظام" data-en="From system">من نظام</label><select id="fromBase"><option value="2">Binary (Base 2)</option><option value="10" selected>Decimal (Base 10)</option><option value="8">Octal (Base 8)</option><option value="16">Hexadecimal (Base 16)</option></select></div></div><div class="row"><div class="field"><label data-ar="إلى نظام" data-en="To system">إلى نظام</label><select id="toBase"><option value="2" selected>Binary (Base 2)</option><option value="10">Decimal (Base 10)</option><option value="8">Octal (Base 8)</option><option value="16">Hexadecimal (Base 16)</option></select></div><div class="field"><label data-ar=" " data-en=" "> </label><button class="primary" id="convertBtn" data-ar="حوّل واشرح" data-en="Convert & explain">حوّل واشرح</button></div></div><div id="convertResult" class="result" aria-live="polite">النتيجة هتظهر هنا.</div></div>
+
+</section>
+<section id="quiz" class="section"><div class="section-head"><h2 data-ar="3. اختبر نفسك" data-en="3. Test yourself">3. اختبر نفسك</h2><p data-ar="أسئلة عشوائية. اختار إجابة، وبعدها شوف التصحيح بالخطوات." data-en="Random questions. Choose an answer, then review the step-by-step explanation.">أسئلة عشوائية. اختار إجابة، وبعدها شوف التصحيح بالخطوات.</p></div><div class="card"><div class="row"><span class="pill" id="qCounter">Question 1</span><span class="pill" id="score">Score: 0</span></div><div class="question mono" id="question">1011₂ = ?₁₀</div><div id="options"></div><div class="btnrow"><button class="primary" id="checkAnswer" data-ar="صحّح إجابتي" data-en="Check my answer">صحّح إجابتي</button><button class="ghost" id="nextQuestion" data-ar="سؤال عشوائي جديد" data-en="New random question">سؤال عشوائي جديد</button></div><div id="quizFeedback" class="result" style="display:none"></div></div></section>
+<section id="arithmetic" class="section"><div class="section-head"><h2 data-ar="4. عمليات Binary" data-en="4. Binary arithmetic">4. عمليات Binary</h2><p data-ar="الجمع والطرح والضرب، وتمثيل الأعداد السالبة باستخدام 1's Complement و2's Complement." data-en="Addition, subtraction, multiplication, and signed numbers using 1's and 2's complement.">الجمع والطرح والضرب، وتمثيل الأعداد السالبة باستخدام 1's Complement و2's Complement.</p></div><div class="grid"><div class="card"><h3 data-ar="حاسبة Binary" data-en="Binary calculator">حاسبة Binary</h3><div class="field"><label data-ar="الرقم الأول" data-en="First binary number">الرقم الأول</label><input id="binA" class="mono" value="1011"></div><div class="field"><label data-ar="العملية" data-en="Operation">العملية</label><select id="binOp"><option value="+">Addition (+)</option><option value="-">Subtraction (−)</option><option value="*">Multiplication (×)</option></select></div><div class="field"><label data-ar="الرقم الثاني" data-en="Second binary number">الرقم الثاني</label><input id="binB" class="mono" value="0110"></div><button class="primary" id="binaryCalc" data-ar="احسب بالخطوات" data-en="Calculate step by step">احسب بالخطوات</button><div id="binaryResult" class="result"></div></div>
+<div class="card"><h3 data-ar="1's و 2's Complement" data-en="1's and 2's Complement">1's و 2's Complement</h3><p data-ar="لازم تحدد عدد الـ bits؛ لأن التمثيل بيكون بطول ثابت." data-en="Choose a bit width because complement representation uses a fixed number of bits.">لازم تحدد عدد الـ bits؛ لأن التمثيل بيكون بطول ثابت.</p><div class="field"><label data-ar="رقم Binary موجب" data-en="Positive binary number">رقم Binary موجب</label><input id="compInput" class="mono" value="00000101"></div><div class="field"><label data-ar="عدد الـ bits" data-en="Bit width">عدد الـ bits</label><select id="bitWidth"><option>4</option><option selected>8</option><option>16</option></select></div><button class="primary" id="compBtn" data-ar="اعرض التحويل" data-en="Show complement">اعرض التحويل</button><div id="compResult" class="result"></div></div></div>
+<div class="card" style="margin-top:16px"><h3 data-ar="قواعد سريعة للجمع" data-en="Quick addition rules">قواعد سريعة للجمع</h3><div class="formula">0 + 0 = 0 &nbsp; | &nbsp; 0 + 1 = 1<br>1 + 0 = 1 &nbsp; | &nbsp; 1 + 1 = 10<br>1 + 1 + 1 = 11</div><p data-ar="في 1 + 1 الناتج 0 ومعانا Carry = 1 للخانة اللي بعدها." data-en="For 1 + 1, write 0 and carry 1 to the next column.">في 1 + 1 الناتج 0 ومعانا Carry = 1 للخانة اللي بعدها.</p></div></section>
+<section id="dictionary" class="section"><div class="section-head"><h2 data-ar="5. قاموس المصطلحات" data-en="5. Key terms dictionary">5. قاموس المصطلحات</h2><p data-ar="مصطلحات مهمة هتقابلك في الدرس." data-en="Important terms you will meet in this topic.">مصطلحات مهمة هتقابلك في الدرس.</p></div><div class="card"><div class="field"><label data-ar="ابحث عن مصطلح" data-en="Search a term">ابحث عن مصطلح</label><input id="dictSearch" placeholder="Base, Bit, Carry..."></div><div id="dictionaryList"></div></div></section>
+</main><footer>NUMBER SYSTEMS LAB · Learn it, understand it, solve it.</footer>
+<script>
+const systems=[
+{base:2,name:'Binary',ar:'النظام الثنائي',digits:'0, 1',desc:'يستخدم رقمين فقط: 0 و1. الكمبيوتر يعتمد عليه في تمثيل البيانات.',example:'1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 11₁₀',tip:'كل خانة قيمتها قوة من قوى 2.'},
+{base:10,name:'Decimal',ar:'النظام العشري',digits:'0 إلى 9',desc:'النظام اللي بنستخدمه يوميًا. يتكوّن من عشرة رموز من 0 إلى 9.',example:'347₁₀ = 3×10² + 4×10¹ + 7×10⁰',tip:'كل خانة قيمتها قوة من قوى 10.'},
+{base:8,name:'Octal',ar:'النظام الثماني',digits:'0 إلى 7',desc:'يستخدم ثمانية رموز فقط، من 0 إلى 7. الرقم 8 أو 9 غير مسموح.',example:'25₈ = 2×8¹ + 5×8⁰ = 21₁₀',tip:'كل خانة قيمتها قوة من قوى 8.'},
+{base:16,name:'Hexadecimal',ar:'النظام السادس عشري',digits:'0–9 و A–F',desc:'يستخدم 16 رمزًا: الأرقام من 0 إلى 9 ثم الحروف A إلى F.',example:'2A₁₆ = 2×16¹ + 10×16⁰ = 42₁₀',tip:'A=10, B=11, C=12, D=13, E=14, F=15.'}
+];
+const terms=[
+['Base','الأساس','عدد الرموز المتاحة في النظام. Binary أساسه 2 وDecimal أساسه 10.'],
+['Bit','بت','أصغر وحدة بيانات، وقيمتها 0 أو 1.'],
+['Digit','خانة / رقم','رمز واحد مستخدم داخل العدد، مثل 0 أو 7 أو A.'],
+['MSB','أقصى اليسار','Most Significant Bit: الخانة ذات أكبر وزن.'],
+['LSB','أقصى اليمين','Least Significant Bit: الخانة ذات أصغر وزن.'],
+['Carry','الحمل','قيمة تنتقل للخانة التالية عند الجمع، مثل 1+1 في Binary.'],
+['Borrow','الاستلاف','نستلف من الخانة التالية عند الطرح.'],
+['Complement','المتمم','طريقة لتمثيل السالب أو إجراء الطرح باستخدام قلب البتات.'],
+["1's Complement",'المتمم الأول','اقلب كل bit: الصفر يصبح واحدًا والواحد يصبح صفرًا.'],
+["2's Complement",'المتمم الثاني','احسب 1’s complement ثم أضف 1.'],
+['Radix point','الفاصل الكسري','النقطة التي تفصل الجزء الصحيح عن الجزء الكسري.']
+];
+let lang='ar',selected=-1,correct=0,total=0,current=null;
+function t(ar,en){return lang==='ar'?ar:en}
+function renderSystems(){document.getElementById('systemCards').innerHTML=systems.map(s=>`<article class="card"><div class="tag">BASE ${s.base}</div><h3>${s.name} <span class="small">— ${s.ar}</span></h3><p>${lang==='ar'?s.desc:({2:'Uses only two digits: 0 and 1. Computers use it to represent data.',10:'The everyday number system, using digits 0 through 9.',8:'Uses eight digits only, from 0 to 7. Digits 8 and 9 are not allowed.',16:'Uses sixteen symbols: digits 0–9 and letters A–F.'})[s.base]}</p><p><b>${t('الرموز:','Allowed digits:')}</b> <span class="mono">${s.digits}</span></p><div class="formula">${s.example}</div><p class="small">${lang==='ar'?s.tip:({2:'Each position is a power of 2.',10:'Each position is a power of 10.',8:'Each position is a power of 8.',16:'Each position is a power of 16.'})[s.base]}</p></article>`).join('')}
+function showSection(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.target===id));window.scrollTo({top:document.getElementById('nav').offsetTop-70,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showSection(b.dataset.target));
+function parseNumber(str,base){str=str.trim().toUpperCase();if(!str||!new RegExp('^[0-9A-F]+$').test(str))throw Error(t('اكتب رقمًا صحيحًا.','Enter a valid number.'));let n=0;for(let i=0;i<str.length;i++){let d=parseInt(str[i],16);if(d>=base)throw Error(t(`الرمز ${str[i]} غير مسموح في Base ${base}.`,`Digit ${str[i]} is not allowed in base ${base}.`));n=n*base+d}return n}
+function toBase(n,b){return n.toString(b).toUpperCase()}
+function conversionSteps(str,from,n,to){
+ let lines=[];
+ if(from===to){return [t('النظام الأصلي هو نفسه النظام المطلوب؛ الرقم لا يتغير.','The source and target systems are the same, so the number does not change.')]}
+ if(from!==10){
+  let chars=str.toUpperCase().split('');
+  let products=chars.map((c,i)=>{let d=parseInt(c,16),p=chars.length-1-i;return {digit:c,value:d,power:p,calc:d*Math.pow(from,p)}});
+  lines.push(t('الخطوة 1: اكتب وزن كل خانة. نبدأ من اليمين بقوة صفر.','Step 1: Write the place value of each digit. Start at the right with power zero.'));
+  lines.push(products.map(x=>`${x.digit}×${from}^${x.power}`).join(' + '));
+  lines.push(t('الخطوة 2: احسب كل عملية ضرب لوحدها:','Step 2: Calculate each multiplication separately:'));
+  products.forEach(x=>lines.push(`${x.digit}×${from}^${x.power} = ${x.digit}×${Math.pow(from,x.power)} = ${x.calc}`));
+  lines.push(t('الخطوة 3: اجمع النواتج:','Step 3: Add the products:')+' '+products.map(x=>x.calc).join(' + ')+' = '+n);
+  lines.push(`${t('إذن القيمة العشرية','So the decimal value is')}: ${n}`);
+ }else{
+  lines.push(t('الخطوة 1: الرقم بالفعل Decimal، لذلك نبدأ بالقسمة على أساس النظام المطلوب.','Step 1: The input is already Decimal, so start dividing by the target base.'));
+ }
+ if(to!==10){
+  let x=n,rows=[],limit=0;
+  lines.push(t(`الخطوة ${from===10?2:4}: اقسم على ${to}، واكتب خارج القسمة والباقي في كل سطر.` ,`Step ${from===10?2:4}: Divide by ${to}; write the quotient and remainder on every line.`));
+  if(x===0) rows.push(`0 ÷ ${to} = 0 remainder 0`);
+  while(x>0 && limit<128){let q=Math.floor(x/to),r=x%to;rows.push(`${x} ÷ ${to} = ${q} ${t('والباقي','remainder')} ${r}${r>=10?' = '+r.toString(16).toUpperCase():''}`);x=q;limit++}
+  rows.forEach((r,i)=>lines.push(`${i+1}. ${r}`));
+  let rem=[];x=n;if(x===0)rem=[0];while(x>0){rem.push(x%to);x=Math.floor(x/to)}
+  lines.push(t('الخطوة التالية: اقرأ البواقي من آخر سطر إلى أول سطر (من أسفل إلى أعلى).','Next step: Read the remainders from the last line to the first (bottom to top).'));
+  lines.push(`${rem.slice().reverse().map(v=>v.toString(16).toUpperCase()).join('')} ${t('هو الناتج في النظام المطلوب.','is the answer in the target system.')}`);
+ }else if(from!==10){
+  lines.push(t('التحويل اكتمل؛ الناتج العشري هو القيمة التي حسبناها بجمع أوزان الخانات.','Conversion complete; the decimal answer is the sum of the positional values.'));
+ }
+ return lines
+}
+document.getElementById('convertBtn').onclick=()=>{let out=document.getElementById('convertResult');try{let str=document.getElementById('convertInput').value,from=+document.getElementById('fromBase').value,to=+document.getElementById('toBase').value,n=parseNumber(str,from),answer=toBase(n,to),steps=conversionSteps(str,from,n,to);out.innerHTML=`<div class="good"><b>${t('النتيجة:','Answer:')} <span class="mono">${answer}<sub>${to}</sub></span></b></div><div class="steps">${steps.map((s,i)=>`<div>${i+1}. ${s}</div>`).join('')}</div>`}catch(e){out.innerHTML=`<span class="bad">${e.message}</span>`}};
+function makeQuestion(){let a=Math.floor(Math.random()*50)+5,from=[2,8,10,16][Math.floor(Math.random()*4)],to=[2,8,10,16].filter(x=>x!==from)[Math.floor(Math.random()*3)],str=a.toString(from).toUpperCase(),ans=a.toString(to).toUpperCase();let choices=new Set([ans]);while(choices.size<4){let v=Math.max(0,a+Math.floor(Math.random()*19)-9).toString(to).toUpperCase();choices.add(v)}let opts=[...choices].sort(()=>Math.random()-.5);current={a,from,to,str,ans,opts};selected=-1;document.getElementById('question').textContent=`${str} (${from}) = ? (${to})`;document.getElementById('options').innerHTML=opts.map((o,i)=>`<button class="option mono" data-i="${i}">${o}</button>`).join('');document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;document.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===b))});document.getElementById('quizFeedback').style.display='none';document.getElementById('qCounter').textContent=t('سؤال عشوائي','Random question');}
+document.getElementById('checkAnswer').onclick=()=>{let f=document.getElementById('quizFeedback');f.style.display='block';if(selected<0){f.innerHTML=t('اختار إجابة الأول.','Choose an answer first.');return}let chosen=current.opts[selected],ok=chosen===current.ans;total++;if(ok)correct++;document.getElementById('score').textContent=`${t('النتيجة','Score')}: ${correct}/${total}`;let steps=conversionSteps(current.str,current.from,current.a,current.to);f.innerHTML=`<b class="${ok?'good':'bad'}">${ok?t('إجابة صحيحة! ممتاز.','Correct! Well done.'):t('مش صح المرة دي.','Not quite this time.')}</b><p>${t('إجابتك:','Your answer:')} <span class="mono">${chosen}</span> · ${t('الإجابة الصحيحة:','Correct answer:')} <span class="mono">${current.ans}</span></p><div class="steps">${steps.map((s,i)=>`<div>${i+1}. ${s}</div>`).join('')}</div>`};
+document.getElementById('nextQuestion').onclick=makeQuestion;
+function validateBin(s){if(!/^[01]+$/.test(s))throw Error(t('اكتب Binary باستخدام 0 و1 فقط.','Use only 0 and 1 for binary input.'));return parseInt(s,2)}
+document.getElementById('binaryCalc').onclick=()=>{let out=document.getElementById('binaryResult');try{let aS=document.getElementById('binA').value.trim(),bS=document.getElementById('binB').value.trim(),a=validateBin(aS),b=validateBin(bS),op=document.getElementById('binOp').value,r=op==='+'?a+b:op==='-'?a-b:a*b;if(r<0)throw Error(t('الناتج سالب. استخدم قسم 2’s Complement لتمثيله بعد تحديد عدد bits مناسب.','The result is negative. Use the 2’s complement section with a suitable bit width to represent it.'));let ans=r.toString(2),dec=`${a} ${op} ${b} = ${r}`;let explanation=op==='+'?t('حوّل كل رقم إلى Decimal، اجمع، ثم حوّل الناتج إلى Binary.','Convert both inputs to decimal, add, then convert the result to binary.'):op==='-'?t('حوّل إلى Decimal، اطرح، ثم حوّل الناتج إلى Binary.','Convert to decimal, subtract, then convert the result to binary.'):t('حوّل إلى Decimal، اضرب، ثم حوّل الناتج إلى Binary.','Convert to decimal, multiply, then convert the result to binary.');out.innerHTML=`<b class="good">${t('الناتج Binary:','Binary result:')} <span class="mono">${ans}</span></b><div class="steps"><div>1. ${aS}₂ = ${a}₁₀</div><div>2. ${bS}₂ = ${b}₁₀</div><div>3. ${dec}</div><div>4. ${explanation}</div><div>5. ${r}₁₀ = ${ans}₂</div></div><span class="small">${t('ملحوظة: دي طريقة تحقق سهلة بالقيمة العشرية؛ راجع قواعد الـ carry والـ borrow لفهم التنفيذ خانة بخانة.','Note: this is an easy decimal-check method; review carry and borrow rules to understand column-by-column work.')}</span>`}catch(e){out.innerHTML=`<span class="bad">${e.message}</span>`}};
+document.getElementById('compBtn').onclick=()=>{let out=document.getElementById('compResult');try{let s=document.getElementById('compInput').value.trim(),w=+document.getElementById('bitWidth').value;if(!/^[01]+$/.test(s)||s.length>w)throw Error(t('أدخل Binary صحيحًا لا يزيد عن عدد الـ bits المحدد.','Enter valid binary no longer than the selected bit width.'));let padded=s.padStart(w,'0'),ones=[...padded].map(x=>x==='0'?'1':'0').join(''),twos=(parseInt(ones,2)+1).toString(2).padStart(w,'0').slice(-w);out.innerHTML=`<div class="steps"><div>1. ${t('الرقم بعد ضبط الطول','Padded number')}: <span class="mono">${padded}</span></div><div>2. 1's Complement: <span class="mono">${ones}</span> (${t('اقلب كل bit','flip every bit')})</div><div>3. 2's Complement: <span class="mono">${ones} + 1 = ${twos}</span></div></div><p class="small">${t('في تمثيل two’s complement بطول ثابت، البت الأيسر هو بت الإشارة. تأكد أن عدد الـ bits كافٍ لتمثيل القيمة.','In fixed-width two’s complement, the leftmost bit is the sign bit. Ensure the width is sufficient for the value.')}</p>`}catch(e){out.innerHTML=`<span class="bad">${e.message}</span>`}};
+function renderDict(){let q=(document.getElementById('dictSearch').value||'').toLowerCase();document.getElementById('dictionaryList').innerHTML=terms.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="dictionary-item"><b>${x[0]}</b> <span class="pill">${x[1]}</span><div class="small">${x[2]}</div></div>`).join('')||t('لا توجد نتائج.','No results found.')};document.getElementById('dictSearch').oninput=renderDict;
+function setLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=lang==='ar'?'English':'العربية';document.querySelectorAll('[data-ar]').forEach(el=>{let value=el.dataset[lang];if(value!==undefined)el.innerHTML=value});renderSystems();renderDict();if(current)document.getElementById('question').textContent=`${current.str} (${current.from}) = ? (${current.to})`}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';setLanguage()};
+renderSystems();renderDict();makeQuestion();document.getElementById('convertBtn').click();document.getElementById('binaryCalc').click();document.getElementById('compBtn').click();
+</script></body></html>
